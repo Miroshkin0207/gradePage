@@ -7,10 +7,11 @@ if (localStorage.getItem("hasGrade"))
 else
     heart.src = "emptyHeart.png"; 
 
+const url = window.location.href.includes("vercel") ? "vercel.app" : "cc.cd";
 let countGrades;
 async function getGrades()
 {
-    let countGradesAnswer = await fetch("https://gradepage.cc.cd/api/getGrades", {
+    let countGradesAnswer = await fetch(`https://gradepage.${url}/api/getGrades`, {
         method: "GET"
     });
     countGrades = await countGradesAnswer.text();
@@ -65,7 +66,7 @@ heart.onclick = async () =>
         heart.src = "heart.png";
         document.querySelector("p").innerHTML = "Спасибо!";
         localStorage.setItem("hasGrade", true);
-        await fetch("https://gradepage.cc.cd/api/newGrade", {
+        await fetch(`https://gradepage.${url}/api/newGrade`, {
             method: "POST"
         });       
     }  
